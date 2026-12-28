@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 2,
+  "id": "atlas-presenca",
+  "name": "Atlas Presença",
+  "version": "0.1.0",
+  "description": "Mostra no Discord, com humor e a marca da Atlas, o que os agentes do Orca estão fazendo. Nunca envia nome de projeto, branch ou computador.",
+  "engines": { "orca": ">=1.4.310" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      { "id": "atlas-presenca", "title": "Atlas Presença", "icon": "globe", "entry": "src/panel.tsx", "ui": "components" }
+    ],
+    "commands": [
+      { "id": "presenca.painel", "title": "Atlas Presença: mostrar ou esconder painel", "action": "sidebar.right.toggle" },
+      { "id": "presenca.alternar", "title": "Atlas Presença: ligar ou pausar" },
+      { "id": "presenca.trocar", "title": "Atlas Presença: trocar a frase" }
+    ],
+    "statusBarItems": [
+      { "id": "presenca", "text": "Discord", "icon": "globe", "tooltip": "Atlas Presença", "command": "presenca.painel" }
+    ],
+    "events": [{ "on": "agent.status.changed" }, { "on": "workspace.removed" }],
+    "settings": [
+      { "key": "ativo", "title": "Mostrar no Discord", "description": "Desligado, o cartão some do perfil.", "type": "boolean", "default": true },
+      { "key": "applicationId", "title": "ID do aplicativo no Discord", "description": "Número de 17 a 20 dígitos do portal de desenvolvedor do Discord. É público, não é senha.", "type": "string", "default": "", "maxLength": 20 },
+      { "key": "link", "title": "Link do botão", "description": "Endereço https do botão do cartão. Vazio, não há botão.", "type": "string", "default": "", "maxLength": 512 },
+      { "key": "textoLink", "title": "Texto do botão", "description": "Até 32 caracteres.", "type": "string", "default": "Conhecer a Atlas", "maxLength": 32 }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" }
+  ]
+}
